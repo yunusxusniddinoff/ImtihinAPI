@@ -6,13 +6,13 @@ const orderController = require("../controller/orderController")
 
 router.get("/order", authMiddleware, orderController.getOrders)
 
-router.post("/order", authMiddleware, roleMiddleware("admin", "manager"), orderController.createOrder)
+router.post("/order", authMiddleware, orderController.createOrder)
 
-router.get("/order/stats", authMiddleware, roleMiddleware("admin", "manager"), orderController.orderStats)
+router.get("/order/stats", authMiddleware, orderController.orderStats)
 
-router.put("/order/:id", authMiddleware, roleMiddleware("admin", "manager"), orderController.editorder)
+router.put("/order/:id", authMiddleware, orderController.editorder)
 
-router.delete("/order/:id", authMiddleware, roleMiddleware("admin"), orderController.deleteOrder)
+router.delete("/order/:id", authMiddleware, orderController.deleteOrder)
 
 router.get("/order/:id", authMiddleware, orderController.getOneOrder)
 

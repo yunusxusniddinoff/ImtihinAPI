@@ -6,11 +6,11 @@ const courierController = require("../controller/courierController")
 
 router.get("/courier", courierController.getCouriers)
 
-router.post("/courier", authMiddleware, roleMiddleware("admin"), courierController.createCourier)
+router.post("/courier", courierController.createCourier)
 
-router.put("/courier/:id", authMiddleware, roleMiddleware("admin"), courierController.editCourier)
+router.put("/courier/:id", courierController.editCourier)
 
-router.delete("/courier/:id", authMiddleware, roleMiddleware("admin"), courierController.deleteCourier)
+router.delete("/courier/:id", courierController.deleteCourier)
 
 
 module.exports = router
