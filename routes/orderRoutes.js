@@ -4,17 +4,17 @@ const authMiddleware = require("../middlewares/authMiddleware")
 const roleMiddleware = require('../middlewares/roleMiddleware')
 const orderController = require("../controller/orderController")
 
-router.get("/order", authMiddleware, orderController.getOrders)
+router.get("/order", orderController.getOrders)
 
-router.post("/order", authMiddleware, orderController.createOrder)
+router.post("/order", orderController.createOrder)
 
-router.get("/order/stats", authMiddleware, orderController.orderStats)
+router.get("/order/stats", orderController.orderStats)
 
-router.put("/order/:id", authMiddleware, orderController.editorder)
+router.put("/order/:id", orderController.editorder)
 
-router.delete("/order/:id", authMiddleware, orderController.deleteOrder)
+router.delete("/order/:id", orderController.deleteOrder)
 
-router.get("/order/:id", authMiddleware, orderController.getOneOrder)
+router.get("/order/:id", orderController.getOneOrder)
 
 
 module.exports = router
