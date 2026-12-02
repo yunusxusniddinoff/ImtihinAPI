@@ -5,9 +5,7 @@ exports.getOrders = async (req, res) => {
     try {
         const orders = await Order.find().populate("courier", "fullname email phone vehicle")
 
-        res.json({
-            message: orders
-        })
+        res.send(orders)
     } catch (error) {
         console.log(error)
 
@@ -48,10 +46,7 @@ exports.createOrder = async (req, res) => {
 
         const order = await Order.create(req.body)
 
-        res.status(201).json({
-            message: "Yangi buyurtma qoshildi",
-            order
-        })
+        res.send(order)
 
     } catch (error) {
         console.log(error)
@@ -99,9 +94,7 @@ exports.deleteOrder = async (req, res) => {
             })
         }
     
-        res.json({
-            message: `Buyurtma o'chirildi ${order}`
-        })
+        res.send(order)
     } catch (error) {
         console.log(error)
 
@@ -122,9 +115,7 @@ exports.orderStats = async (req, res) => {
             }
         ])
 
-        res.json({
-            message: natija
-        })
+        res.send(natija)
     } catch (error) {
         console.log(error)
 

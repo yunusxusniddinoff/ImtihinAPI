@@ -8,8 +8,7 @@ exports.getCouriers = async (req, res) => {
     try {
         const couriers = await Courier.find()
 
-        res.json(
-            couriers)
+        res.send(couriers)
     } catch (error) {
         console.log(error)
 
@@ -29,10 +28,7 @@ exports.createCourier = async (req, res) => {
 
         const courier = await Courier.create(req.body)
 
-        res.status(201).json({
-            message: "Yangi kuryer qoshildi",
-            courier
-        })
+        res.send(courier)
 
     } catch (error) {
         console.log(error)
@@ -80,9 +76,7 @@ exports.deleteCourier = async (req, res) => {
             })
         }
     
-        res.json({
-            message: `Kuryer o'chirildi ${courier}`
-        })
+        res.send(courier)
     } catch (error) {
         console.log(error)
 
